@@ -73,12 +73,19 @@ app.use("/api/activity", require("./routes/activity"));
 app.use("/api/system", require("./routes/system"));
 app.use("/api/migrate", require("./routes/migrate"));
 
-// Serve static frontend files
-const frontendDir = path.join(__dirname, "../frontend");
+// Serve built React frontend files
+const fs = require("fs");
+const frontendDistDir = path.join(__dirname, "../frontend/dist");
+const frontendDir = fs.existsSync(frontendDistDir)
+  ? frontendDistDir
+  : path.join(__dirname, "../frontend");
 app.use(express.static(frontendDir));
 
-// Root fallback for SPA / HTML navigation
-app.get("/", (req, res) => {
+// SPA fallback for React Router navigation
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api") || req.path === "/health") {
+    return next();
+  }
   res.sendFile(path.join(frontendDir, "index.html"));
 });
 

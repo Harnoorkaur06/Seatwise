@@ -9,7 +9,7 @@
 [![Backend](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express.js%204.x-339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://github.com/Harnoorkaur06/Seatwise)
 [![Database](https://img.shields.io/badge/Database-MongoDB%20Atlas%20%7C%20Mongoose%208.x-47A248.svg?style=for-the-badge&logo=mongodb&logoColor=white)](https://github.com/Harnoorkaur06/Seatwise)
 [![Security](https://img.shields.io/badge/Security-Stateless%20JWT%20%7C%20bcrypt-red.svg?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://github.com/Harnoorkaur06/Seatwise)
-[![Frontend](https://img.shields.io/badge/Frontend-Semantic%20HTML5%20%7C%20CSS3%20%7C%20ES6+-E34F26.svg?style=for-the-badge&logo=javascript&logoColor=white)](https://github.com/Harnoorkaur06/Seatwise)
+[![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%7C%20Vite%206%20%7C%20Router%207-61DAFB.svg?style=for-the-badge&logo=react&logoColor=black)](https://github.com/Harnoorkaur06/Seatwise)
 [![Tests](https://img.shields.io/badge/Tests-32%2F32%20Passing%20(100%25)-brightgreen.svg?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/Harnoorkaur06/Seatwise)
 [![Theme](https://img.shields.io/badge/Theme-Dark%20%7C%20Light%20Mode-7a229d.svg?style=for-the-badge)](https://github.com/Harnoorkaur06/Seatwise)
 
@@ -34,7 +34,7 @@
 
 Examination seating arrangements in modern universities present a classic **NP-hard Constraint Satisfaction Problem (CSP)**. When hundreds of candidates from disparate disciplines (*Artificial Intelligence, Computer Science, Mathematics, Physics, Electronics*) are seated in shared lecture halls, manual or naive seat allocation inevitably causes adjacent same-subject placements—increasing unfair academic exposure and logistical overhead.
 
-**SEATWISE (v2.0.0 — Evaluation CE2 Final Edition)** elevates university exam administration into a full-stack, enterprise-grade platform. Powered by a deterministic, round-robin interleaving engine and backed by **Node.js, Express.js, MongoDB Atlas (with Mongoose ORM)**, and an asynchronous dual-sync client layer, SEATWISE guarantees:
+**SEATWISE (v2.0.0 — Final React Implementation Edition)** elevates university exam administration into a full-stack, enterprise-grade MERN platform. Powered by a **React 19 + Vite** single-page application, a deterministic round-robin interleaving engine, **Node.js, Express.js, MongoDB Atlas (with Mongoose ORM)**, and an asynchronous dual-sync client layer, SEATWISE guarantees:
 
 > 🛡️ **The 4-Way Adjacency Rule:** No two students appearing for the same subject or course code are ever placed directly adjacent to each other (**Left**, **Right**, **Front**, or **Back**). Diagonal seating is intentionally permitted to maximize lecture hall capacity utilization while eliminating academic collisions.
 
@@ -103,12 +103,14 @@ Examination seating arrangements in modern universities present a classic **NP-h
 
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend Client (Vanilla JS + CSS3 Design System)"]
-        UI["20+ Semantic HTML Views (Admin & Student Portals)"]
-        API_CLIENT["api.js (Unified REST Client + JWT Manager)"]
-        STORAGE["storage.js (Dual-Sync Cache & State Controller)"]
-        UI --> API_CLIENT
-        UI --> STORAGE
+    subgraph Client["Frontend Client (React 19 + Vite 6 + React Router 7)"]
+        UI["22+ React Pages & Role-Protected Routes"]
+        CTX["AuthContext & SettingsContext (JWT + Theme State)"]
+        API_CLIENT["src/lib/api.js (Unified REST Client + Token Manager)"]
+        STORAGE["src/lib/storage.js (Dual-Sync Cache & State Controller)"]
+        UI --> CTX
+        CTX --> API_CLIENT
+        CTX --> STORAGE
         STORAGE <--> API_CLIENT
     end
 
@@ -213,7 +215,7 @@ sequenceDiagram
 
 ## 🧠 The Seating Algorithm (Core Academic Contribution)
 
-The core engine is implemented in both the backend ([`backend/utils/seatingEngine.js`](backend/utils/seatingEngine.js)) and mirrored for instant client-side preview in ([`frontend/js/seatingAlgorithm.js`](frontend/js/seatingAlgorithm.js)). It implements a multi-stage heuristic pipeline:
+The core engine is implemented in both the backend ([`backend/utils/seatingEngine.js`](backend/utils/seatingEngine.js)) and mirrored for instant client-side preview in ([`frontend/src/lib/seatingAlgorithm.js`](frontend/src/lib/seatingAlgorithm.js)). It implements a multi-stage heuristic pipeline:
 
 ### 1. Subject-Aware Round-Robin Interleaving
 Rather than attempting random placement, students are partitioned by their registered `subject` (e.g., `24APS4101`, `CS301`, `MA201`, `PH201`). The queues are sorted in descending order of candidate volume and interleaved round-robin. This guarantees maximum initial subject dispersion before physical seat assignment begins.
@@ -395,8 +397,9 @@ SeatingPlanSchema.methods.populateFull = function() {
 git clone https://github.com/Harnoorkaur06/Seatwise.git
 cd Seatwise
 
-# Install root & backend dependencies
+# Install root, backend & frontend dependencies
 npm install
+npm --prefix frontend install
 ```
 
 ---
@@ -437,14 +440,20 @@ ADMIN_PASSWORD=seatwise@admin123
 
 | Command | Action |
 |---|---|
-| `npm start` | Launches the production Express server at `http://localhost:3000` |
-| `npm run dev` | Starts server with `nodemon` hot-reloading for development |
+| `npm run build` | Builds the React + Vite production bundle into `frontend/dist` |
+| `npm start` | Launches the Express server at `http://localhost:3000` (serves API + `frontend/dist`) |
+| `npm run dev` | Starts backend server with `nodemon` hot-reloading on `:3000` |
+| `npm run dev:frontend` | Starts Vite React dev server with HMR on `:5173` (proxies `/api` to `:3000`) |
 | `npm test` | Runs the 32-test automated integration test suite |
 | `npm run seed` | Seeds baseline lecture halls, sample students, and exam slots |
 
 ```bash
-# Launch development server
+# Build React frontend & launch Express server
+npm run build && npm start
+
+# Or run backend + Vite React dev server concurrently in two terminals
 npm run dev
+npm run dev:frontend
 ```
 
 Visit **`http://localhost:3000`** in your browser. The Express server serves both the REST API and all frontend views seamlessly.
@@ -509,50 +518,70 @@ Seatwise/
 │   └── test/
 │       └── run-tests.js            # Comprehensive 32-test automated test suite
 ├── frontend/
-│   ├── index.html                  # SaaS landing page with live interactive grid simulation
-│   ├── portal.html                 # Unified multi-role login gateway
-│   ├── login.html                  # Student authentication portal
-│   ├── admin-login.html            # Administrator authentication portal
-│   ├── setup-password.html         # First-time student password onboarding
-│   ├── admin-dashboard.html        # Central platform command center
-│   ├── manage-exams.html           # University exam scheduling & timetable CRUD
-│   ├── students.html               # Student roster table, search, and direct MongoDB sync
-│   ├── rooms.html                  # Lecture hall & desk matrix configuration
-│   ├── generate-seating.html       # Automated 5-step seating plan generator
-│   ├── seating-plan.html           # Interactive room grid & seat override inspector
-│   ├── conflicts.html              # Collision detection radar & resolution log
-│   ├── complaints.html             # Administrative student inquiry & complaint desk
-│   ├── settings.html               # MongoDB migration UI, dark mode, accent palettes & data wipe
-│   ├── user-dashboard.html         # Student workspace & live exam countdown HUD
-│   ├── my-exams.html               # Student examination schedule & seat pass table
-│   ├── my-seat.html                # Official Chitkara University Admit Card (Print-Ready)
-│   ├── profile.html                # Student candidate personal details & profile photo
-│   ├── update-password.html        # Student security & password change form
-│   ├── complaint.html              # Student issue report & inquiry submission form
-│   ├── preferences.html            # Student portal theme & UI preferences
-│   ├── css/
-│   │   ├── style.css               # Core design tokens, dark/light themes, typography & modals
-│   │   ├── dashboard.css           # 3D tilt cards, stat badges, countdown HUD & radar
-│   │   ├── seating.css             # Admit card print styles, grid matrices & subject nodes
-│   │   ├── auth.css                # Glassmorphic authentication split layouts
-│   │   ├── landing.css             # Modern SaaS landing page styling & animations
-│   │   └── responsive.css          # Mobile & tablet adaptive breakpoints
-│   ├── js/
-│   │   ├── api.js                  # Unified REST API client handling tokens, retries & endpoints
-│   │   ├── storage.js              # Dual-layer storage (MongoDB Atlas sync & offline cache)
-│   │   ├── config.js               # Centralized constants, subjects, and admin credentials
-│   │   ├── auth.js                 # Multi-role authentication & session guard
-│   │   ├── seatingAlgorithm.js     # Client-side CSP Greedy Interleaving & Adjacency Engine
-│   │   ├── seating.js              # Plan persistence, multi-generation manager & swap advisor
-│   │   ├── exams.js                # Examination model & query helpers
-│   │   ├── students.js             # Student roster operations & roll number lookup
-│   │   ├── rooms.js                # Lecture hall geometry & capacity calculations
-│   │   ├── dashboard.js            # Dashboard telemetry, counters, and animation handlers
-│   │   ├── export.js               # CSV exporter & high-res print sheet engine
-│   │   ├── settingsManager.js      # Global theme, sidebar state & accent color controller
-│   │   └── utils.js                # Sanitization, toast alerts, date/time formatters
-│   └── assets/
-│       └── chitkara-university-logo.png # Official university branding asset
+│   ├── package.json                # React 19, React Router 7, Vite 6 dependencies
+│   ├── vite.config.js              # Vite configuration & /api proxy to Express (:3000)
+│   ├── index.html                  # Vite SPA entry point
+│   ├── public/
+│   │   ├── assets/
+│   │   │   └── chitkara-university-logo.png # Official university branding asset
+│   │   └── css/
+│   │       └── landing.css         # Scoped SaaS landing page styling & animations
+│   └── src/
+│       ├── main.jsx                # React root mount & global CSS imports
+│       ├── App.jsx                 # React Router routes (clean + .html aliases) & guards
+│       ├── context/
+│       │   ├── AuthContext.jsx     # Session state, login/logout & MongoDB sync
+│       │   └── SettingsContext.jsx # Dark/Light theme, sidebar & accent palette state
+│       ├── components/
+│       │   ├── AdminLayout.jsx     # Admin sidebar, topbar & page shell
+│       │   ├── StudentLayout.jsx   # Student sidebar, notification bell & page shell
+│       │   ├── UserMenu.jsx        # Topbar user avatar dropdown & quick navigation
+│       │   └── ProtectedRoute.jsx  # Role-based route guard (admin / student)
+│       ├── pages/
+│       │   ├── LandingPage.jsx     # SaaS landing page with live interactive grid simulation
+│       │   ├── PortalPage.jsx      # Unified multi-role login gateway
+│       │   ├── LoginPage.jsx       # Student authentication portal & password setup modal
+│       │   ├── AdminLoginPage.jsx  # Administrator authentication portal
+│       │   ├── SetupPasswordPage.jsx # First-time student password onboarding
+│       │   ├── SignupPage.jsx      # University-controlled registration notice
+│       │   ├── admin/
+│       │   │   ├── AdminDashboardPage.jsx  # Command center & Live Engine Visualizer
+│       │   │   ├── ManageExamsPage.jsx     # Examination timetable CRUD
+│       │   │   ├── StudentsPage.jsx        # Student roster, search & JSON import
+│       │   │   ├── RoomsPage.jsx           # Lecture hall & desk matrix configuration
+│       │   │   ├── GenerateSeatingPage.jsx # Automated 5-step seating plan generator
+│       │   │   ├── SeatingPlanPage.jsx     # Interactive grid, seat inspector & override
+│       │   │   ├── ConflictsPage.jsx       # Collision detection radar & resolution log
+│       │   │   ├── ComplaintsPage.jsx      # Administrative student inquiry & complaint desk
+│       │   │   └── SettingsPage.jsx        # Theme, algorithm defaults & MongoDB sync
+│       │   └── student/
+│       │       ├── UserDashboardPage.jsx   # Countdown HUD, 3D boarding pass & hall radar
+│       │       ├── MyExamsPage.jsx         # Student examination schedule & seat pass table
+│       │       ├── MySeatPage.jsx          # Official Chitkara University Admit Card (Print)
+│       │       ├── ProfilePage.jsx         # Student personal details & photo upload
+│       │       ├── UpdatePasswordPage.jsx  # Student security & password change form
+│       │       ├── ComplaintPage.jsx       # Student issue report & inquiry tracker
+│       │       └── PreferencesPage.jsx     # Student portal theme & UI preferences
+│       ├── lib/
+│       │   ├── api.js              # Unified REST API client handling tokens & retries
+│       │   ├── storage.js          # Dual-layer storage (MongoDB sync & offline cache)
+│       │   ├── config.js           # Centralized constants & subject color palette
+│       │   ├── auth.js             # Multi-role authentication helpers
+│       │   ├── seatingAlgorithm.js # Client-side CSP Greedy Interleaving & Adjacency Engine
+│       │   ├── seating.js          # Plan persistence, versioning & override orchestration
+│       │   ├── exams.js            # Examination model & query helpers
+│       │   ├── students.js         # Student roster operations & roll number lookup
+│       │   ├── rooms.js            # Lecture hall geometry & capacity calculations
+│       │   ├── export.js           # CSV exporter & high-res print sheet engine
+│       │   ├── landingInit.js      # Landing page canvas, counters & conflict demo controller
+│       │   ├── settingsManager.js  # Theme, sidebar state & accent color controller
+│       │   └── utils.js            # Toasts, date/time formatters & CSV utilities
+│       └── styles/
+│           ├── style.css           # Core design tokens, dark/light themes & modals
+│           ├── dashboard.css       # 3D tilt cards, countdown HUD & classroom radar
+│           ├── seating.css         # Admit card print styles, seat tiles & toolbars
+│           ├── auth.css            # Glassmorphic authentication split layouts
+│           └── responsive.css      # Mobile & tablet adaptive breakpoints
 └── docs/
     └── images/                     # High-resolution screenshots & UI flowcharts
 ```
