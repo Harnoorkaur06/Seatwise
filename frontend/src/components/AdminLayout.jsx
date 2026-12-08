@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useSettings } from "../context/SettingsContext.jsx";
 import UserMenu from "./UserMenu.jsx";
 import { showToast } from "../lib/utils.js";
 
@@ -18,6 +19,7 @@ const ADMIN_NAV = [
 
 export default function AdminLayout({ title, children }) {
   const { logout } = useAuth();
+  const { settings, setSidebarCollapsed } = useSettings();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -36,7 +38,16 @@ export default function AdminLayout({ title, children }) {
       <div className="app-shell">
         <aside className="sidebar">
           <div className="sidebar-brand">
-            <div className="brand-mark">S</div>
+            <button
+              type="button"
+              className="brand-mark"
+              onClick={() => setSidebarCollapsed(!settings.sidebarCollapsed)}
+              title={settings.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={settings.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!settings.sidebarCollapsed}
+            >
+              S
+            </button>
             <div className="brand-copy">
               <div className="brand-name">
                 <strong>SEAT</strong>

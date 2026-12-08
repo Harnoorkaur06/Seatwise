@@ -14,7 +14,7 @@ const ACCENT_COLORS = [
 ];
 
 export default function SettingsPage() {
-  const { settings, setTheme, setSidebarCollapsed, setAccentColor, updateSettings } = useSettings();
+  const { settings, setTheme, setAccentColor, updateSettings } = useSettings();
   const [migrating, setMigrating] = useState(false);
   const [purging, setPurging] = useState(false);
   const [confirmPurge, setConfirmPurge] = useState(false);
@@ -81,7 +81,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="form-group">
+          <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Accent Palette</label>
             <div className="flex-gap" style={{ flexWrap: "wrap" }}>
               {ACCENT_COLORS.map((c) => (
@@ -102,19 +102,6 @@ export default function SettingsPage() {
                 />
               ))}
             </div>
-          </div>
-
-          <div className="form-group" style={{ marginBottom: 0 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={settings.sidebarCollapsed}
-                onChange={(e) => setSidebarCollapsed(e.target.checked)}
-              />
-              <span className="text-sm" style={{ fontWeight: 600 }}>
-                Compact / Collapsed Sidebar
-              </span>
-            </label>
           </div>
         </div>
 

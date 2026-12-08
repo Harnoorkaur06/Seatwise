@@ -7,8 +7,7 @@ export default function LoginPage() {
   const { isStudent, isAdmin, loginStudent } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [rollNo, setRollNo] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [alert, setAlert] = useState({ show: false, type: "error", message: "" });
   const [submitting, setSubmitting] = useState(false);
@@ -30,7 +29,12 @@ export default function LoginPage() {
     e.preventDefault();
     setAlert({ show: false, type: "error", message: "" });
     setSubmitting(true);
-    const res = await loginStudent({ email, rollNo, password });
+    const trimmed = identifier.trim();
+    const res = await loginStudent({
+      email: trimmed.includes("@") ? trimmed : "",
+      rollNo: trimmed.includes("@") ? "" : trimmed,
+      password,
+    });
     setSubmitting(false);
 
     if (!res.ok) {
@@ -112,45 +116,17 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label className="form-label" htmlFor="email">
-                Email Address
+              <label className="form-label" htmlFor="identifier">
+                Email or University Roll Number
               </label>
               <input
                 className="form-input"
-                type="email"
-                id="email"
-                placeholder="e.g. rahul@student.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                margin: "8px 0",
-                fontSize: 11.5,
-                fontWeight: 800,
-                color: "var(--muted)",
-              }}
-            >
-              <div style={{ flex: 1, height: 1, background: "var(--line)" }} />
-              <span>OR</span>
-              <div style={{ flex: 1, height: 1, background: "var(--line)" }} />
-            </div>
-
-            <div className="form-group">
-              <label className="form-label" htmlFor="rollNo">
-                University Roll Number
-              </label>
-              <input
-                className="form-input"
-                id="rollNo"
-                placeholder="e.g. 2410992101 or 2410992925"
-                value={rollNo}
-                onChange={(e) => setRollNo(e.target.value)}
+                type="text"
+                id="identifier"
+                placeholder="e.g. rahul@student.com or 2410992101"
+                required
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
               />
             </div>
 

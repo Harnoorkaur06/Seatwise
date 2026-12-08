@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useSettings } from "../context/SettingsContext.jsx";
 import { STORAGE } from "../lib/storage.js";
 import UserMenu from "./UserMenu.jsx";
 import { showToast } from "../lib/utils.js";
@@ -16,6 +17,7 @@ const PROFILE_GROUP = ["/profile", "/update-password", "/complaint", "/preferenc
 
 export default function StudentLayout({ title, children, showNotifications = false }) {
   const { user, logout } = useAuth();
+  const { settings, setSidebarCollapsed } = useSettings();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -42,7 +44,16 @@ export default function StudentLayout({ title, children, showNotifications = fal
       <div className="app-shell">
         <aside className="sidebar">
           <div className="sidebar-brand">
-            <div className="brand-mark">S</div>
+            <button
+              type="button"
+              className="brand-mark"
+              onClick={() => setSidebarCollapsed(!settings.sidebarCollapsed)}
+              title={settings.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={settings.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!settings.sidebarCollapsed}
+            >
+              S
+            </button>
             <div className="brand-copy">
               <div className="brand-name">
                 <strong>SEAT</strong>

@@ -12,7 +12,7 @@ const ACCENT_COLORS = [
 ];
 
 export default function PreferencesPage() {
-  const { settings, setTheme, setSidebarCollapsed, setAccentColor } = useSettings();
+  const { settings, setTheme, setAccentColor } = useSettings();
 
   return (
     <StudentLayout title="Portal Preferences" showNotifications>
@@ -51,7 +51,7 @@ export default function PreferencesPage() {
           </div>
         </div>
 
-        <div className="form-group">
+        <div className="form-group" style={{ marginBottom: 0 }}>
           <label className="form-label">Accent Color</label>
           <div className="flex-gap" style={{ flexWrap: "wrap" }}>
             {ACCENT_COLORS.map((c) => (
@@ -72,19 +72,6 @@ export default function PreferencesPage() {
               />
             ))}
           </div>
-        </div>
-
-        <div className="form-group" style={{ marginBottom: 0 }}>
-          <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={settings.sidebarCollapsed}
-              onChange={(e) => setSidebarCollapsed(e.target.checked)}
-            />
-            <span className="text-sm" style={{ fontWeight: 600 }}>
-              Compact / Collapsed Sidebar
-            </span>
-          </label>
         </div>
       </div>
     </StudentLayout>
