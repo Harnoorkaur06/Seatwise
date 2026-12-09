@@ -8,6 +8,13 @@ const API = {
   TOKEN_KEY: "seatwise_auth_token",
 
   getBaseUrl() {
+    const envUrl =
+      typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_URL
+        ? String(import.meta.env.VITE_API_URL).trim().replace(/\/+$/, "")
+        : "";
+    if (envUrl) {
+      return envUrl.endsWith("/api") ? envUrl : `${envUrl}/api`;
+    }
     if (typeof window !== "undefined" && window.location) {
       const loc = window.location;
       if (loc.protocol === "file:") {
