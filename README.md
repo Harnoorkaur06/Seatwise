@@ -493,9 +493,7 @@ Seatwise/
 │   │   ├── Exam.js                 # Examination timetable, sessions & course codes
 │   │   ├── SeatingPlan.js          # Relational seating plan with ObjectId refs & .populate()
 │   │   ├── Complaint.js            # Student grievances & resolution status
-│   │   ├── Activity.js             # Administrative audit trail logs
-│   │   ├── ExamReminder.js         # Automated candidate notifications
-│   │   └── OtpChallenge.js         # MFA & OTP verification challenges
+│   │   └── Activity.js
 │   ├── routes/
 │   │   ├── auth.js                 # Login, admin-login, password setup, /me, logout
 │   │   ├── students.js             # Student CRUD, search, filter, upsert, bulk import
