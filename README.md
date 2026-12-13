@@ -19,6 +19,13 @@
 
 ---
 
+## 🌐 Live Deployments
+
+- **Full Project (Frontend — Vercel):** [https://seatwise-3oos933tl-seatwise.vercel.app/](https://seatwise-3oos933tl-seatwise.vercel.app/)
+- **Backend API (Render):** [https://seatwise-ob4s.onrender.com/](https://seatwise-ob4s.onrender.com/)
+
+---
+
 ## 📂 Repository Structure & Evaluation Milestones
 
 This `main` branch organizes **SEATWISE** across all three evaluation milestones. Each milestone also has its own dedicated branch containing its complete documentation (`README.md`) and commit history:
